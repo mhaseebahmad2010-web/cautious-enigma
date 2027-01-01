@@ -1,2 +1,2 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources><style name="T" parent="@android:style/Theme.Material.NoActionBar"><item name="android:windowFullscreen">true</item><item name="android:windowBackground">@color/bg</item></style><color name="bg">#06321f</color></resources>
+<resources><style name="T" parent="@android:style/Theme.Material.NoActionBar"><item name="android:windowFullscreen">true</item><item name="android:windowBackground">@color/bg</item></style><color name="bg">#15181b</color></resources>

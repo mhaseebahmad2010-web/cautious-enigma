@@ -9,14 +9,14 @@ public class Main extends Activity{
     if(Build.VERSION.SDK_INT>=28){WindowManager.LayoutParams p=getWindow().getAttributes();p.layoutInDisplayCutoutMode=WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES;getWindow().setAttributes(p);}
     make();w.loadUrl(HOME);}
   void make(){
-    w=new WebView(this);w.setBackgroundColor(0xff06321f);setContentView(w);hide();
+    w=new WebView(this);w.setBackgroundColor(0xff15181b);setContentView(w);hide();
     WebSettings s=w.getSettings();s.setJavaScriptEnabled(true);s.setDomStorageEnabled(true);s.setMediaPlaybackRequiresUserGesture(false);s.setAllowFileAccess(false);s.setTextZoom(100);
     w.setOverScrollMode(View.OVER_SCROLL_NEVER);w.addJavascriptInterface(new Share(),"PDApp");
     w.setWebViewClient(new WebViewClient(){
       @Override public boolean shouldOverrideUrlLoading(WebView v,WebResourceRequest r){Uri u=r.getUrl();if(HOST.equals(u.getHost()))return false;if("https".equals(u.getScheme()))try{startActivity(new Intent(Intent.ACTION_VIEW,u));}catch(Exception e){}return true;}
       @Override public void onPageStarted(WebView v,String u,android.graphics.Bitmap f){v.evaluateJavascript("if(!navigator.share)navigator.share=async d=>{PDApp.share([d.text,d.url].filter(Boolean).join('\\n'))}",null);}
       @Override public void onPageFinished(WebView v,String u){onPageStarted(v,u,null);}
-      @Override public void onReceivedError(WebView v,WebResourceRequest r,WebResourceError e){if(r.isForMainFrame())v.loadDataWithBaseURL(HOME,"<meta name=viewport content='width=device-width'><body style='background:#06321f;color:#fff4d6;font:18px sans-serif;display:grid;place-content:center;height:90vh;text-align:center'><h2>No internet connection</h2><p>Connect to the internet, then press the button.</p><button style='font-size:20px;padding:14px 26px' onclick='PDApp.again()'>Try again</button>","text/html","utf-8",null);}
+      @Override public void onReceivedError(WebView v,WebResourceRequest r,WebResourceError e){if(r.isForMainFrame())v.loadDataWithBaseURL(HOME,"<meta name=viewport content='width=device-width'><body style='background:#15181b;color:#f5f3ee;font:18px sans-serif;display:grid;place-content:center;height:90vh;text-align:center'><h2>No internet connection</h2><p>Connect to the internet, then press the button.</p><button style='font-size:20px;padding:14px 26px' onclick='PDApp.again()'>Try again</button>","text/html","utf-8",null);}
       @Override public boolean onRenderProcessGone(WebView v,RenderProcessGoneDetail d){((ViewGroup)v.getParent()).removeView(v);v.destroy();make();w.loadUrl(HOME);Toast.makeText(Main.this,"The phone ran out of memory. Choose Low or Medium graphics.",Toast.LENGTH_LONG).show();return true;}
     });
     w.setWebChromeClient(new WebChromeClient(){
