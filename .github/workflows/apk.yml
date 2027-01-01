@@ -4,7 +4,7 @@ on:
     paths: ['app/**', '.github/workflows/apk.yml']
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write
 jobs:
   apk:
     runs-on: ubuntu-latest
@@ -24,5 +24,18 @@ jobs:
           $T/zipalign -p -f 4 o/a.apk out/unsigned.apk
           $T/aapt2 dump badging out/unsigned.apk | head -20
           cp $T/lib/apksigner.jar out/
-      - uses: actions/upload-artifact@v4
-        with: {name: app, path: out}
+      - name: Keep the build on its own branch
+        run: |
+          mkdir k && cp out/* k/ && cd k && git init -q -b apk-build && git add -A
+          git -c user.name=build -c user.email=build@users.noreply.github.com commit -qm "Build $GITHUB_SHA"
+          git push -fq "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY" apk-build
+      - name: Open the app in an Android emulator
+        timeout-minutes: 25
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm.rules; sudo udevadm control --reload-rules; sudo udevadm trigger --name-match=kvm
+          bash app/test.sh
+      - name: Keep the pictures
+        if: always()
+        run: |
+          mkdir -p shots && cd shots && git init -q -b apk-shots && git add -A
+          git -c user.name=build -c user.email=build@users.noreply.github.com commit -qm "Pictures" && git push -fq "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY" apk-shots
