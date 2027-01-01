@@ -1,0 +1,16 @@
+Serving...
+Performing Incremental Install
+Success
+Install command complete in 474 ms
+Starting: Intent { cmp=pk.drive.hd/.Main }
+Status: ok
+LaunchState: COLD
+Activity: pk.drive.hd/.Main
+TotalTime: 4416
+WaitTime: 4593
+Complete
+    versionName=113.0.5672.136
+opened again after the system updated itself
+6013
+LaunchState: HOT
+6013
