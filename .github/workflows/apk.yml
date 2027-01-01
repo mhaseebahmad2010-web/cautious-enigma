@@ -1,0 +1,28 @@
+name: Build app
+on:
+  push:
+    paths: ['app/**', '.github/workflows/apk.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build unsigned APK
+        run: |
+          set -e
+          yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager "platforms;android-35" "build-tools;35.0.0" >/dev/null || true
+          T=$ANDROID_HOME/build-tools/35.0.0; J=$ANDROID_HOME/platforms/android-35/android.jar
+          mkdir -p o/c o/d out
+          $T/aapt2 compile --dir app/res -o o/r.zip
+          $T/aapt2 link -I $J --manifest app/AndroidManifest.xml -o o/a.apk o/r.zip
+          javac --release 11 -Xlint:-options -cp $J -d o/c $(find app/java -name '*.java')
+          $T/d8 --release --min-api 24 --lib $J --output o/d $(find o/c -name '*.class')
+          (cd o/d && zip -q ../a.apk classes.dex)
+          $T/zipalign -p -f 4 o/a.apk out/unsigned.apk
+          $T/aapt2 dump badging out/unsigned.apk | head -20
+          cp $T/lib/apksigner.jar out/
+      - uses: actions/upload-artifact@v4
+        with: {name: app, path: out}
