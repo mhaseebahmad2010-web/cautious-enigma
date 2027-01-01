@@ -1,10 +1,10 @@
 # installs the app (test signature) in an emulator, starts a city and keeps screenshots
 B=$ANDROID_HOME/cmdline-tools/latest/bin; I="system-images;android-34;google_apis;x86_64"; export PATH=$PATH:$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator
-mkdir -p shots
+mkdir -p shots; export ANDROID_AVD_HOME=$HOME/.android/avd; mkdir -p $ANDROID_AVD_HOME
 yes | $B/sdkmanager "$I" emulator platform-tools >/dev/null
-echo no | $B/avdmanager create avd -n t -k "$I" -d pixel_6 >/dev/null
+echo no | $B/avdmanager create avd -n t -k "$I" -d pixel_6 2>&1 | tee shots/avd.txt
 emulator -avd t -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect -memory 4096 -cores 4 > shots/emu.txt 2>&1 &
-adb wait-for-device; for i in $(seq 120); do [ "$(adb shell getprop sys.boot_completed | tr -d '\r')" = 1 ] && break; sleep 3; done; sleep 15
+timeout 90 adb wait-for-device || { echo "no emulator" >> shots/install.txt; exit 1; }; for i in $(seq 120); do [ "$(adb shell getprop sys.boot_completed | tr -d '\r')" = 1 ] && break; sleep 3; done; sleep 15
 keytool -genkeypair -keystore t.p12 -storetype PKCS12 -storepass android -alias a -keyalg RSA -validity 99 -dname CN=test 2>/dev/null
 java -jar out/apksigner.jar sign --ks t.p12 --ks-pass pass:android --out t.apk out/unsigned.apk
 adb install t.apk | tee shots/install.txt
