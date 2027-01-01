@@ -11,7 +11,7 @@ adb install t.apk | tee shots/install.txt
 adb shell am start -W -n pk.drive.hd/.Main | tee -a shots/install.txt
 adb shell dumpsys package com.google.android.webview | grep -m1 versionName | tee -a shots/install.txt
 p(){ adb exec-out screencap -p > shots/$1.png; }
-sleep 60; p menu
+sleep 12; p first; sleep 48; p menu; adb shell dumpsys activity activities | grep -iE "resumed|drive" | head >> shots/install.txt
 for k in $(seq 12); do
   adb exec-out uiautomator dump /dev/tty > d.xml 2>/dev/null
   b=$(tr '>' '\n' < d.xml | grep 'text="Start driving"\|content-desc="Start driving"' | grep -o 'bounds="[^"]*"' | grep -o '[0-9]*' | tr '\n' ' '); echo "try $k: $b"
@@ -21,5 +21,6 @@ for k in $(seq 12); do
 done | tee -a shots/install.txt
 p start; sleep 120; p city; sleep 60; p city2
 adb shell pidof pk.drive.hd | tee -a shots/install.txt
-adb logcat -d | grep -iE "FATAL|AndroidRuntime|chromium.*(ERROR|console)" | tail -40 > shots/log.txt
+adb logcat -d -b crash > shots/crash.txt
+adb logcat -d | grep -iE "pk.drive|chromium|WebView|lowmemory|am_|ActivityTaskManager|libEGL|FATAL" | tail -150 > shots/log.txt
 adb emu kill; true
