@@ -67,3 +67,7 @@ The car and character models listed above were changed for this game, as CC BY 4
 ## Walking and running
 
 The walk and run of the people use recordings of real people from the CMU Graphics Lab Motion Capture Database (mocap.cs.cmu.edu, created with funding from NSF EIA-0196217). The data is free to use, also in commercial products.
+
+## Port Solana
+
+The city of Port Solana (streets, buildings, landmarks and names) was invented for this game and made by our own code. It is not a copy of a real city or of the map of another game.
