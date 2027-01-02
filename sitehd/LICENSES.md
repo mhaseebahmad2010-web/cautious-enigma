@@ -63,3 +63,7 @@ Each clip carries its own licence, CC0 or CC BY. The full list is in the game un
 ## Changes made to the models
 
 The car and character models listed above were changed for this game, as CC BY 4.0 allows when it is stated: textures were made smaller, parts were split (wheels, lamps, paint) and lighter versions with fewer triangles were made for distant cars and for slower computers.
+
+## Walking and running
+
+The walk and run of the people use recordings of real people from the CMU Graphics Lab Motion Capture Database (mocap.cs.cmu.edu, created with funding from NSF EIA-0196217). The data is free to use, also in commercial products.
