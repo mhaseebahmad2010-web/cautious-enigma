@@ -39,13 +39,14 @@ The map data was read once with the free plan of overpass.ch and is stored in th
 | Honda civic | Aldios | CC BY 4.0 | Page read, downloadable |
 | honda civic (2022) | ItsDiyor | CC BY 4.0 | Page read, downloadable |
 | Suzuki Alto | 28446 | CC BY 4.0 | Page read, downloadable |
+| Suzuki Cultus 3D Car Model - Game Ready | [xaadxhaudhary](https://sketchfab.com/3d-models/suzuki-cultus-3d-car-model-game-ready-54c710029ecb47e19615d0bab019c9e2) | CC BY 4.0 | Downloaded by the owner of the project; simplified, re-coloured, doors and cabin added |
 | Dodge Challenger 1970 | Artem P | CC BY 4.0 | Page read, downloadable |
 | 2020 Toyota Fortuner Legender | David_Holiday | CC BY 4.0 | Page read, downloadable |
 | Toyota Hilux Revo | David_Holiday | CC BY 4.0 | Page read, downloadable |
 | Suzuki Carry Minivan | ProPolyModels | CC BY 4.0 | Page read, downloadable |
 | Maruti 800 | Gouravsuthar | CC BY 4.0 | Page read, downloadable |
 | Concept car | Eric Chadwick, DGG (Khronos samples) | CC BY 4.0 | Licence file in the download |
-| Markhor GT, bus, truck, rickshaw, motorcycle, van, police car, 660cc car, sedan, mosque | Made for this game | Own work | |
+| Markhor GT, Falcon 600, Markhor Trail 250, Highway 1200, driver's cabin, weapons and their sounds, bus, truck, rickshaw, motorcycle, van, police car, 660cc car, sedan, mosque | Made for this game | Own work | |
 | People: body and face shapes | MakeHuman | CC0 | Licence file in the download |
 
 CC BY 4.0 allows commercial use and changes when the author is named. All authors are named in the game under Settings, Credits.
